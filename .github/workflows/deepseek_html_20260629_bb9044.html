@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HASAN DRAGON — باقات الاستضافة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* reset & base */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0f1a;
+      --card: #161f30;
+      --border: rgba(255,255,255,0.08);
+      --green: #22c55e;
+      --green-dim: rgba(34,197,94,0.12);
+      --blue: #63b3ed;
+      --blue-dim: rgba(99,179,237,0.1);
+      --purple: #a78bfa;
+      --purple-dim: rgba(167,139,250,0.12);
+      --gold: #f59e0b;
+      --gold-dim: rgba(245,158,11,0.12);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --radius: 16px;
+    }
+    body { font-family: 'Tajawal', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+    /* hero */
+    .hero { text-align: center; padding: 80px 20px 60px; position: relative; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 600px; height: 300px; background: radial-gradient(ellipse at center, rgba(99,179,237,0.12) 0%, transparent 70%); pointer-events: none; }
+    .logo { font-size: 13px; font-weight: 700; letter-spacing: 4px; color: var(--blue); text-transform: uppercase; margin-bottom: 24px; display: block; }
+    .hero h1 { font-size: clamp(32px, 6vw, 56px); font-weight: 900; line-height: 1.15; margin-bottom: 16px; background: linear-gradient(135deg, #fff 0%, #63b3ed 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p { font-size: 17px; color: var(--muted); max-width: 480px; margin: 0 auto 40px; line-height: 1.7; }
+    .hero-badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-badge { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 100px; padding: 6px 16px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .hero-badge span { color: var(--green); }
+
+    /* plans grid */
+    .plans { max-width: 1100px; margin: 0 auto; padding: 40px 20px 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+
+    /* cards */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; display: flex; flex-direction: column; gap: 20px; position: relative; transition: transform 0.2s, border-color 0.2s; }
+    .card:hover { transform: translateY(-4px); }
+    .card.vip { border-color: rgba(245,158,11,0.35); background: linear-gradient(145deg, #1a1610, #161820); }
+
+    .vip-badge { position: absolute; top: -13px; right: 24px; background: var(--gold); color: #0a0f1a; font-size: 11px; font-weight: 700; padding: 4px 14px; border-radius: 100px; letter-spacing: 1px; }
+    .free-badge { position: absolute; top: -13px; right: 24px; background: var(--green); color: #0a0f1a; font-size: 11px; font-weight: 700; padding: 4px 14px; border-radius: 100px; letter-spacing: 1px; }
+
+    .card-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .icon-blue { background: var(--blue-dim); }
+    .icon-green { background: var(--green-dim); }
+    .icon-purple { background: var(--purple-dim); }
+    .icon-gold { background: var(--gold-dim); }
+
+    .card-title { font-size: 18px; font-weight: 700; color: var(--text); }
+    .card-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    .card-price { display: flex; align-items: baseline; gap: 4px; }
+    .price-free { font-size: 32px; font-weight: 900; color: var(--green); }
+    .price-num { font-size: 36px; font-weight: 900; }
+    .price-cur { font-size: 18px; font-weight: 700; color: var(--muted); }
+    .price-per { font-size: 13px; color: var(--muted); }
+
+    .ram-tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 700; }
+    .ram-blue { background: var(--blue-dim); color: var(--blue); }
+    .ram-green { background: var(--green-dim); color: var(--green); }
+    .ram-purple { background: var(--purple-dim); color: var(--purple); }
+    .ram-gold { background: var(--gold-dim); color: var(--gold); }
+
+    .features { display: flex; flex-direction: column; gap: 10px; }
+    .feature { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+    .feature .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--green-dim); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--green); font-size: 11px; }
+
+    .btn { display: block; width: 100%; padding: 14px; border-radius: 10px; border: none; font-family: 'Tajawal', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: auto; transition: opacity 0.15s, transform 0.1s; text-align: center; }
+    .btn:hover { opacity: 0.88; }
+    .btn:active { transform: scale(0.98); }
+    .btn-default { background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--border); }
+    .btn-green { background: var(--green); color: #0a0f1a; }
+    .btn-gold { background: var(--gold); color: #0a0f1a; }
+
+    /* modal */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #1a2235; border: 1px solid rgba(99,179,237,0.3); border-radius: var(--radius); padding: 32px; width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 20px; }
+    .modal h3 { font-size: 20px; font-weight: 700; }
+    .modal label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 6px; }
+    .modal input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text); font-family: 'Tajawal', sans-serif; font-size: 15px; outline: none; }
+    .modal input:focus { border-color: var(--blue); }
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-actions button { flex: 1; padding: 12px; border-radius: 10px; border: none; font-family: 'Tajawal', sans-serif; font-size: 15px; font-weight: 700; cursor: pointer; }
+    #m-cancel { background: rgba(255,255,255,0.06); color: var(--muted); }
+    #m-confirm { background: var(--green); color: #0a0f1a; }
+    #m-confirm.gold { background: var(--gold); }
+
+    /* toast */
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: #16301e; border: 1px solid rgba(34,197,94,0.3); color: var(--green); padding: 14px 24px; border-radius: 100px; font-size: 14px; font-weight: 500; transition: transform 0.3s; white-space: nowrap; z-index: 200; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    footer { text-align: center; padding: 40px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    footer a { color: var(--blue); text-decoration: none; }
+
+    @media (max-width: 600px) { .plans { grid-template-columns: 1fr; } .hero { padding: 60px 20px 40px; } }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <span class="logo">⚡ HASAN DRAGON</span>
+  <h1>أفضل استضافة سيرفرات<br>ماين كرافت في العالم العربي</h1>
+  <p>سيرفرات جافا وبدروك عالية الأداء. ثلاث باقات مجانية بالكامل وباقة VIP بـ $5 فقط.</p>
+  <div class="hero-badges">
+    <div class="hero-badge"><span>✓</span> حماية DDoS مجانية</div>
+    <div class="hero-badge"><span>✓</span> دعم 24/7</div>
+    <div class="hero-badge"><span>✓</span> إنشاء فوري</div>
+    <div class="hero-badge"><span>✓</span> جافا + بدروك</div>
+  </div>
+</section>
+
+<div class="plans">
+
+  <!-- Java free -->
+  <div class="card">
+    <div class="free-badge">🎁 مجاني</div>
+    <div class="card-icon icon-blue">☕</div>
+    <div>
+      <div class="card-title">جافا</div>
+      <div class="card-sub">Java Edition — أداء مستقر</div>
+    </div>
+    <div class="card-price">
+      <span class="price-free">مجاني</span>
+    </div>
+    <div class="ram-tag ram-blue">🧠 20GB RAM</div>
+    <div class="features">
+      <div class="feature"><div class="dot">✓</div> 20GB RAM مخصصة</div>
+      <div class="feature"><div class="dot">✓</div> Java Edition فقط</div>
+      <div class="feature"><div class="dot">✓</div> حماية DDoS</div>
+      <div class="feature"><div class="dot">✓</div> لوحة تحكم متكاملة</div>
+      <div class="feature"><div class="dot">✓</div> دعم فني 24/7</div>
+    </div>
+    <button class="btn btn-green" onclick="openModal('جافا 20GB', false)">⚡ إنشاء مجاناً</button>
+  </div>
+
+  <!-- Bedrock free -->
+  <div class="card">
+    <div class="free-badge">🎁 مجاني</div>
+    <div class="card-icon icon-green">📱</div>
+    <div>
+      <div class="card-title">بدروك</div>
+      <div class="card-sub">Bedrock — جوال وكونسول وPC</div>
+    </div>
+    <div class="card-price">
+      <span class="price-free">مجاني</span>
+    </div>
+    <div class="ram-tag ram-green">🧠 20GB RAM</div>
+    <div class="features">
+      <div class="feature"><div class="dot">✓</div> 20GB RAM مخصصة</div>
+      <div class="feature"><div class="dot">✓</div> متوافق مع كل الأجهزة</div>
+      <div class="feature"><div class="dot">✓</div> حماية DDoS</div>
+      <div class="feature"><div class="dot">✓</div> لوحة تحكم متكاملة</div>
+      <div class="feature"><div class="dot">✓</div> دعم فني 24/7</div>
+    </div>
+    <button class="btn btn-green" onclick="openModal('بدروك 20GB', false)">⚡ إنشاء مجاناً</button>
+  </div>
+
+  <!-- Mixed free -->
+  <div class="card">
+    <div class="free-badge">🎁 مجاني</div>
+    <div class="card-icon icon-purple">🔗</div>
+    <div>
+      <div class="card-title">مدمج جافا + بدروك</div>
+      <div class="card-sub">Java & Bedrock معاً في سيرفر واحد</div>
+    </div>
+    <div class="card-price">
+      <span class="price-free">مجاني</span>
+    </div>
+    <div class="ram-tag ram-purple">🧠 50GB RAM</div>
+    <div class="features">
+      <div class="feature"><div class="dot">✓</div> 50GB RAM مخصصة</div>
+      <div class="feature"><div class="dot">✓</div> يدعم جافا وبدروك معاً</div>
+      <div class="feature"><div class="dot">✓</div> كل لاعبينك في مكان واحد</div>
+      <div class="feature"><div class="dot">✓</div> حماية DDoS متقدمة</div>
+      <div class="feature"><div class="dot">✓</div> دعم فني 24/7</div>
+    </div>
+    <button class="btn btn-green" onclick="openModal('مدمج 50GB', false)">⚡ إنشاء مجاناً</button>
+  </div>
+
+  <!-- VIP 100GB -->
+  <div class="card vip">
+    <div class="vip-badge">👑 VIP</div>
+    <div class="card-icon icon-gold">👑</div>
+    <div>
+      <div class="card-title">VIP جافا + بدروك</div>
+      <div class="card-sub">أداء خارق — أولوية دعم — إعدادات مخصصة</div>
+    </div>
+    <div class="card-price">
+      <span class="price-cur">$</span>
+      <span class="price-num">5</span>
+      <span class="price-per">/ شهر</span>
+    </div>
+    <div class="ram-tag ram-gold">🧠 100GB RAM</div>
+    <div class="features">
+      <div class="feature"><div class="dot">✓</div> 100GB RAM مخصصة</div>
+      <div class="feature"><div class="dot">✓</div> جافا + بدروك معاً</div>
+      <div class="feature"><div class="dot">✓</div> إعدادات مخصصة كاملة</div>
+      <div class="feature"><div class="dot">✓</div> حماية DDoS متقدمة</div>
+      <div class="feature"><div class="dot">✓</div> أولوية دعم فني 24/7</div>
+    </div>
+    <button class="btn btn-gold" onclick="openModal('VIP 100GB', true)">⚡ اشترك الآن</button>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal-bg" class="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3 id="m-title">إنشاء سيرفر</h3>
+    <div>
+      <label for="sname">اسم السيرفر</label>
+      <input id="sname" type="text" placeholder="مثال: عالم حسن دراجون" />
+    </div>
+    <div class="modal-actions">
+      <button id="m-cancel" onclick="closeModal()">إلغاء</button>
+      <button id="m-confirm" onclick="confirmCreate()">⚡ إنشاء الآن</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<footer>
+  <p>© 2026 HASAN DRAGON — إسطنبول، تركيا</p>
+  <p style="margin-top:8px"><a href="https://instagram.com/hasandragon">Instagram</a> · <a href="mailto:email@mybusiness.com">تواصل معنا</a></p>
+</footer>
+
+<script>
+  // Modal state
+  let curPlan = '', isVip = false;
+
+  function openModal(plan, vip) {
+    curPlan = plan;
+    isVip = vip;
+    document.getElementById('m-title').textContent = 'إنشاء سيرفر — ' + plan;
+    const confirmBtn = document.getElementById('m-confirm');
+    if (vip) {
+      confirmBtn.className = 'gold';
+      confirmBtn.style.background = '#f59e0b';
+    } else {
+      confirmBtn.className = '';
+      confirmBtn.style.background = '#22c55e';
+    }
+    document.getElementById('sname').value = '';
+    document.getElementById('modal-bg').classList.add('open');
+    setTimeout(() => document.getElementById('sname').focus(), 60);
+  }
+
+  function closeModal() {
+    document.getElementById('modal-bg').classList.remove('open');
+  }
+
+  function confirmCreate() {
+    const nameInput = document.getElementById('sname');
+    const name = nameInput.value.trim() || curPlan;
+    closeModal();
+
+    // toast
+    const t = document.getElementById('toast');
+    t.textContent = '✅ تم إنشاء سيرفر "' + name + '" بنجاح! سيكون جاهزاً خلال دقائق.';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  // keyboard shortcuts
+  document.getElementById('sname').addEventListener('keydown', e => {
+    if (e.key === 'Enter') confirmCreate();
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // close modal on backdrop click
+  document.getElementById('modal-bg').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>
